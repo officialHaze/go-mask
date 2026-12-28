@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"officialHaze/github.com/go-mask/steganography"
+	"github.com/officialHaze/go-mask/steganography"
 )
 
 func main() {
