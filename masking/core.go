@@ -8,21 +8,31 @@ import (
 
 const fixedMaskPlaceholder = "******"
 
-// This method masks any email by a given format and returns the masked value and its secret
-func MaskEmailByFormat(f EmailMaskFormat, email, maskingKey string) (masked string, secret string, err error) {
+type MaskedEntity struct {
+	MaskIdentifier string // usually hmac hashes of the original value
+	MaskedValue    string
+	Secret         string
+}
+
+// This method masks any email by a given format and returns the masked value, its secret & unique identifier
+func MaskEmailByFormat(f EmailMaskFormat, email, maskingKey string) (MaskedEntity, error) {
 	// Mask the email
 	maskedEmail, err := maskEmailBy(f, email)
 	if err != nil {
-		return "", "", fmt.Errorf("email masking failed: %w", err)
+		return MaskedEntity{}, fmt.Errorf("email masking failed: %w", err)
 	}
 
 	// Generate a mask secret by encrypting the original email
 	emailEncrypted, err := encryption.Encrypt(email, []byte(maskingKey))
 	if err != nil {
-		return "", "", fmt.Errorf("email encryption failed: %w", err)
+		return MaskedEntity{}, fmt.Errorf("email encryption failed: %w", err)
 	}
 
-	return maskedEmail, emailEncrypted, nil
+	return MaskedEntity{
+		MaskIdentifier: encryption.Hash(email),
+		MaskedValue:    maskedEmail,
+		Secret:         emailEncrypted,
+	}, nil
 }
 
 // This method unmasks a masked value by its secret
