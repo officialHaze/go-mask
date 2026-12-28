@@ -3,8 +3,8 @@ package masking
 import (
 	"fmt"
 
-	"officialHaze/github.com/go-mask/encryption"
-	"officialHaze/github.com/go-mask/steganography"
+	"github.com/officialHaze/go-mask/encryption"
+	"github.com/officialHaze/go-mask/steganography"
 )
 
 const fixedMaskPlaceholder = "******"

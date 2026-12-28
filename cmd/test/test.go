@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"officialHaze/github.com/go-mask/masking"
+	"github.com/officialHaze/go-mask/masking"
 )
 
 var emails []string = []string{
