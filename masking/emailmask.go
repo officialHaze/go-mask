@@ -4,7 +4,6 @@ package masking
 
 import (
 	"errors"
-	"fmt"
 	"net/mail"
 	"strings"
 )
@@ -62,13 +61,9 @@ func handleEmailMaskFormatF1UF1D(username, domain string) (string, error) {
 	usernameExtracted := username[0:1]
 	domainExtracted := domain[0:1]
 
-	fmt.Printf("Extracted Username: %s; Extracted Domain: %s\n", usernameExtracted, domainExtracted)
-
 	// mask the username and domain separately
 	maskedUsername := usernameExtracted + fixedMaskPlaceholder
 	maskedDomain := domainExtracted + fixedMaskPlaceholder
-
-	fmt.Printf("Masked Username: %s; Masked Domain: %s\n", maskedUsername, maskedDomain)
 
 	// join to form the original email address format
 	maskedJoined := maskedUsername + "@" + maskedDomain
@@ -83,13 +78,9 @@ func handleEmailMaskFormatF2UF1D(username, domain string) (string, error) {
 	usernameExtracted := username[0:maxExtractionLen]
 	domainExtracted := domain[0:1]
 
-	fmt.Printf("Extracted Username: %s; Extracted Domain: %s\n", usernameExtracted, domainExtracted)
-
 	// mask the username and domain separately
 	maskedUsername := usernameExtracted + fixedMaskPlaceholder
 	maskedDomain := domainExtracted + fixedMaskPlaceholder
-
-	fmt.Printf("Masked Username: %s; Masked Domain: %s\n", maskedUsername, maskedDomain)
 
 	// join to form the original email address format
 	maskedJoined := maskedUsername + "@" + maskedDomain
